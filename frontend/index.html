@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZIMAGE — AI Image Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Noise overlay -->
+  <div class="noise"></div>
+
+  <!-- Floating orbs background -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <span class="logo-z">Z</span>IMAGE
+    </div>
+    <div class="header-badge">Turbo Model · HF Space</div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Hero text -->
+    <section class="hero">
+      <h1 class="hero-title">
+        <span class="line">IMAGINE.</span>
+        <span class="line accent">GENERATE.</span>
+        <span class="line">DOWNLOAD.</span>
+      </h1>
+      <p class="hero-sub">Describe anything. Z-Image Turbo brings it to life in seconds.</p>
+    </section>
+
+    <!-- Studio panel -->
+    <section class="studio">
+
+      <!-- Prompt area -->
+      <div class="prompt-wrap">
+        <label class="field-label" for="prompt">✦ YOUR PROMPT</label>
+        <div class="prompt-box">
+          <textarea
+            id="prompt"
+            class="prompt-input"
+            placeholder="a neon city at dusk, rain-slicked streets, cinematic…"
+            rows="3"
+            maxlength="500"
+          ></textarea>
+          <div class="prompt-count"><span id="char-count">0</span>/500</div>
+        </div>
+      </div>
+
+      <!-- Settings grid -->
+      <div class="settings-grid">
+
+        <div class="setting-item">
+          <label class="field-label" for="width">WIDTH <span class="setting-val" id="width-val">1024</span>px</label>
+          <input type="range" id="width" min="512" max="2048" step="64" value="1024" class="slider" />
+        </div>
+
+        <div class="setting-item">
+          <label class="field-label" for="height">HEIGHT <span class="setting-val" id="height-val">1024</span>px</label>
+          <input type="range" id="height" min="512" max="2048" step="64" value="1024" class="slider" />
+        </div>
+
+        <div class="setting-item">
+          <label class="field-label" for="steps">STEPS <span class="setting-val" id="steps-val">9</span></label>
+          <input type="range" id="steps" min="1" max="20" step="1" value="9" class="slider" />
+        </div>
+
+        <div class="setting-item seed-item">
+          <label class="field-label" for="seed">SEED</label>
+          <div class="seed-row">
+            <input type="number" id="seed" class="seed-input" value="42" min="0" max="999999" />
+            <label class="toggle-wrap" title="Randomize seed">
+              <input type="checkbox" id="randomize" checked />
+              <span class="toggle-track">
+                <span class="toggle-thumb"></span>
+              </span>
+              <span class="toggle-label">🎲 Random</span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Generate button -->
+      <button class="generate-btn" id="generate-btn">
+        <span class="btn-text">GENERATE IMAGE</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+    </section>
+
+    <!-- Output section -->
+    <section class="output-section" id="output-section">
+
+      <!-- Loading state -->
+      <div class="loading-state" id="loading-state" hidden>
+        <div class="loading-grid">
+          <div></div><div></div><div></div><div></div>
+          <div></div><div></div><div></div><div></div>
+          <div></div>
+        </div>
+        <p class="loading-text">Generating your image<span class="dots"></span></p>
+      </div>
+
+      <!-- Error state -->
+      <div class="error-state" id="error-state" hidden>
+        <div class="error-icon">✗</div>
+        <p class="error-msg" id="error-msg">Something went wrong.</p>
+        <button class="retry-btn" id="retry-btn">Try Again</button>
+      </div>
+
+      <!-- Result -->
+      <div class="result-wrap" id="result-wrap" hidden>
+        <div class="result-meta">
+          <span class="meta-tag" id="meta-seed">SEED —</span>
+          <span class="meta-tag" id="meta-dims">— px</span>
+        </div>
+        <div class="image-frame">
+          <img id="result-img" src="" alt="Generated image" />
+          <div class="image-overlay">
+            <button class="overlay-btn download-btn" id="download-btn" title="Download">
+              ↓ DOWNLOAD
+            </button>
+            <button class="overlay-btn copy-btn" id="copy-btn" title="Copy prompt">
+              ✦ COPY PROMPT
+            </button>
+          </div>
+        </div>
+        <p class="result-prompt" id="result-prompt"></p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
